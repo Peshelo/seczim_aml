@@ -1,26 +1,287 @@
 @import "tailwindcss";
 
+
+/* Import Carbon CSS instead of SCSS */
+@import '@carbon/styles/css/styles.css';
+
+/* Your custom brown theme styles */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary-brown: #8B4513;
+  --dark-brown: #654321;
+  --light-brown: #F5F5F0;
+  --lighter-brown: #FAFAF5;
+  --accent-brown: #A0522D;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Carbon Theme Overrides using CSS variables */
+.cds--btn--primary {
+  background-color: var(--primary-brown) !important;
+  border-color: var(--primary-brown) !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.cds--btn--primary:hover {
+  background-color: var(--dark-brown) !important;
+  border-color: var(--dark-brown) !important;
 }
 
+.cds--link {
+  color: var(--primary-brown) !important;
+}
+
+.cds--link:hover {
+  color: var(--dark-brown) !important;
+}
+
+.cds--tag--red {
+  background-color: #dc143c !important;
+  color: #ffffff !important;
+}
+
+.cds--tag--green {
+  background-color: #228B22 !important;
+  color: #ffffff !important;
+}
+
+.cds--tag--yellow {
+  background-color: #ffa500 !important;
+  color: #000000 !important;
+}
+
+.cds--tag--magenta {
+  background-color: #8B4513 !important;
+  color: #ffffff !important;
+}
+
+/* Additional Carbon component overrides */
+.cds--text-input:focus {
+  outline: 2px solid var(--primary-brown) !important;
+  outline-offset: -2px !important;
+}
+
+.cds--checkbox:checked {
+  background-color: var(--primary-brown) !important;
+  border-color: var(--primary-brown) !important;
+}
+
+.cds--accordion__heading:focus {
+  outline: 2px solid var(--primary-brown) !important;
+}
+
+/* Body styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #171717;
+  font-family: 'IBM Plex Sans', Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom utility classes */
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.max-w-md {
+  max-width: 28rem;
+}
+
+.p-6 {
+  padding: 1.5rem;
+}
+
+.p-8 {
+  padding: 2rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+
+.mb-8 {
+  margin-bottom: 2rem;
+}
+
+.mt-6 {
+  margin-top: 1.5rem;
+}
+
+.mt-8 {
+  margin-top: 2rem;
+}
+
+.space-y-3 > * + * {
+  margin-top: 0.75rem;
+}
+
+.space-y-4 > * + * {
+  margin-top: 1rem;
+}
+
+.space-y-6 > * + * {
+  margin-top: 1.5rem;
+}
+
+.space-x-2 > * + * {
+  margin-left: 0.5rem;
+}
+
+.space-x-3 > * + * {
+  margin-left: 0.75rem;
+}
+
+.space-x-4 > * + * {
+  margin-left: 1rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.text-black {
+  color: #000000;
+}
+
+.text-gray-600 {
+  color: #666666;
+}
+
+.text-gray-700 {
+  color: #333333;
+}
+
+.bg-gradient-to-br {
+  background-image: linear-gradient(to bottom right, var(--tw-gradient-stops));
+}
+
+.from-\[\#F5F5F0\] {
+  --tw-gradient-from: #F5F5F0;
+  --tw-gradient-to: rgba(245, 245, 240, 0);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.to-\[\#FAFAF5\] {
+  --tw-gradient-to: #FAFAF5;
+}
+
+.bg-white {
+  background-color: #ffffff;
+}
+
+.bg-\[\#F8F8F8\] {
+  background-color: #F8F8F8;
+}
+
+.bg-\[\#FFF8F0\] {
+  background-color: #FFF8F0;
+}
+
+.bg-\[\#8B4513\] {
+  background-color: #8B4513;
+}
+
+.bg-\[\#F5F5F0\] {
+  background-color: #F5F5F0;
+}
+
+.border {
+  border-width: 1px;
+}
+
+.border-b {
+  border-bottom-width: 1px;
+}
+
+.border-t {
+  border-top-width: 1px;
+}
+
+.border-gray-200 {
+  border-color: #E5E7EB;
+}
+
+.border-\[\#8B4513\] {
+  border-color: #8B4513;
+}
+
+.border-white {
+  border-color: #ffffff;
+}
+
+.rounded {
+  border-radius: 0.25rem;
+}
+
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.fixed {
+  position: fixed;
+}
+
+.top-6 {
+  top: 1.5rem;
+}
+
+.right-6 {
+  right: 1.5rem;
+}
+
+.z-50 {
+  z-index: 50;
 }
